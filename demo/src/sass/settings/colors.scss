@@ -22,31 +22,32 @@ $color-brand-secondary: hsl(188deg 74% 39%);
 $color-brand-secondary-deep: hsl(188deg 74% 27%);
 $color-brand-warm: hsl(42deg 87% 56%);
 $color-brand-warm-deep: hsl(42deg 87% 28%);
-$color-brand-ink: $color-gray-950;
+$color-brand-ink: hsl(0deg 0% 100%);
 
 // Text
-$color-text: $color-gray-700;
+$color-text: hsl(218deg 18% 75%);
 $color-headings: $color-brand-ink;
 
 // Brands
-$color-github: $color-gray-900;
+$color-github: hsl(0deg 0% 100%);
 
 // Elements
 $color-link: $color-brand-primary;
 
 // Background
-$color-background: hsl(210deg 30% 97%);
-$color-surface: #fff;
-$color-surface-strong: hsl(220deg 20% 12%);
-$color-border: hsl(214deg 22% 88%);
-$color-border-strong: hsl(216deg 18% 78%);
+$color-background: hsl(245deg 18% 5%);
+$color-surface: hsl(244deg 17% 8%);
+$color-surface-soft: hsl(237deg 16% 12%);
+$color-surface-strong: hsl(230deg 20% 10%);
+$color-border: hsl(226deg 16% 22%);
+$color-border-strong: hsl(216deg 18% 35%);
 
 // Buttons
 $color-button-background: $color-brand-primary;
 $color-button-text: #fff;
-$color-button-background-hover: hsl(354deg 78% 45%);
-$color-button-count-background: #fff;
-$color-button-count-text: $color-gray-600;
+$color-button-background-hover: hsl(354deg 78% 43%);
+$color-button-count-background: $color-surface-soft;
+$color-button-count-text: $color-gray-200;
 
 // Focus
 $focus-default-color: $color-brand-primary;

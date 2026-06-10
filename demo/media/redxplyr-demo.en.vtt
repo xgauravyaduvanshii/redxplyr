@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00.000 --> 00:03.000
+RedxPlyr renders HTML5 media with accessible custom controls.
+
+00:03.000 --> 00:07.000
+Use the v1 CDN channel or install the package in your project.
+
+00:07.000 --> 00:11.000
+Captions, keyboard support, fullscreen and source switching are built in.

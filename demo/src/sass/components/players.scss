@@ -7,7 +7,7 @@
 // Example players
 .plyr {
   border-radius: $border-radius-2x-large;
-  box-shadow: 0 18px 42px rgba(15, 23, 42, 0.22);
+  box-shadow: 0 22px 50px rgba(#000, 0.44);
   margin: 0 auto;
   overflow: hidden;
 
@@ -28,20 +28,23 @@
 }
 
 .media-frame {
-  background: linear-gradient(135deg, rgba($color-brand-primary, 0.22), transparent 40%), $color-gray-950;
+  background:
+    linear-gradient(135deg, rgba($color-brand-primary, 0.22), transparent 40%),
+    linear-gradient(180deg, rgba(#fff, 0.06), rgba(#fff, 0.02)), $color-gray-950;
+  border: 1px solid $color-border;
   border-radius: $border-radius-2x-large;
   min-height: 260px;
   padding: math.div($spacing-base, 1.5);
 }
 
 .source-credit {
-  color: $color-gray-500;
+  color: $color-gray-300;
   margin-top: $spacing-base;
   min-height: 24px;
   text-align: center;
 
   small {
-    color: $color-gray-600;
+    color: $color-gray-300;
   }
 }
 

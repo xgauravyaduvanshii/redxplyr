@@ -357,16 +357,14 @@ class Ads {
         // player.ads.cancel() and player.ads.play from the console I guess.
         // this.player.source = {
         //     type: 'video',
-        //     title: 'View From A Blue Moon',
+        //     title: 'Flower macro study',
         //     sources: [{
         //         src:
-        // 'https://redxplyr.flyingdarkdev.com/static/demo/View_From_A_Blue_Moon_Trailer-HD.mp4', type:
+        // 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4', type:
         // 'video/mp4', }], poster:
-        // 'https://redxplyr.flyingdarkdev.com/static/demo/View_From_A_Blue_Moon_Trailer-HD.jpg', tracks:
+        // '/media/redxplyr-cover.svg', tracks:
         // [ { kind: 'captions', label: 'English', srclang: 'en', src:
-        // 'https://redxplyr.flyingdarkdev.com/static/demo/View_From_A_Blue_Moon_Trailer-HD.en.vtt',
-        // default: true, }, { kind: 'captions', label: 'French', srclang: 'fr', src:
-        // 'https://redxplyr.flyingdarkdev.com/static/demo/View_From_A_Blue_Moon_Trailer-HD.fr.vtt', }, ],
+        // '/media/redxplyr-demo.en.vtt', default: true, }, ],
         // };
 
         // TODO: So there is still this thing where a video should only be allowed to start

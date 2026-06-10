@@ -30,6 +30,7 @@ const jobs = JSON.parse(readFileSync(join(path.resolve(), 'build.json'), 'utf-8'
 const bs = browserSync.create();
 const sassCompiler = sass(dartSass);
 const minSuffix = '.min';
+const cdnChannel = 'v1';
 
 // Paths
 const root = path.resolve();
@@ -49,6 +50,7 @@ const paths = {
     },
     output: path.join(root, 'demo/dist/'),
     root: path.join(root, 'demo/'),
+    version: path.join(root, `demo/${cdnChannel}/`),
   },
 };
 
@@ -65,6 +67,7 @@ const sizeOptions = { showFiles: true, gzip: true };
 // Clean task
 export async function clean() {
   const dirs = [paths.plyr.output, paths.demo.output].map(dir => path.join(dir, '**/*'));
+  dirs.push(path.join(paths.demo.version, 'redxplyr*'));
   dirs.push(`!${path.join(paths.plyr.output, '**/*.mp4')}`);
   return await deleteAsync(dirs);
 };
@@ -191,11 +194,15 @@ export const js = gulp.parallel(...tasks.js);
 export const css = gulp.parallel(...tasks.css);
 export const sprites = gulp.parallel(...tasks.sprite);
 
+export function versionAssets() {
+  return gulp.src(path.join(paths.plyr.output, 'redxplyr*'), { allowEmpty: true }).pipe(gulp.dest(paths.demo.version));
+}
+
 // Watch task
 export function watch() {
-  gulp.watch(paths.plyr.src.js, js);
-  gulp.watch(paths.plyr.src.sass, css);
-  gulp.watch(paths.plyr.src.sprite, sprites);
+  gulp.watch(paths.plyr.src.js, gulp.series(js, versionAssets));
+  gulp.watch(paths.plyr.src.sass, gulp.series(css, versionAssets));
+  gulp.watch(paths.plyr.src.sprite, gulp.series(sprites, versionAssets));
   gulp.watch(paths.demo.src.js, js);
   gulp.watch(paths.demo.src.sass, css);
 }
@@ -205,9 +212,6 @@ export function serve() {
   return bs.init({
     server: {
       baseDir: paths.demo.root,
-      routes: {
-        '/3.8.4': paths.plyr.output,
-      },
     },
     notify: false,
     watch: true,
@@ -216,7 +220,7 @@ export function serve() {
 }
 
 // Build distribution
-export const build = gulp.series(clean, gulp.parallel(js, css, sprites));
+export const build = gulp.series(clean, gulp.parallel(js, css, sprites), versionAssets);
 
 // Default task
 export default gulp.series(build, gulp.parallel(serve, watch));

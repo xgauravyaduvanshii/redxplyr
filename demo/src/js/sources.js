@@ -1,10 +1,10 @@
 const sources = {
   mux: {
     type: 'video',
-    title: 'View From A Blue Moon',
+    title: 'RedxPlyr HLS channel',
     ratio: '16:9',
     hlsSource: 'https://stream.mux.com/lyrKpPcGfqyzeI00jZAfW6MvP6GNPrkML.m3u8',
-    poster: 'https://image.mux.com/lyrKpPcGfqyzeI00jZAfW6MvP6GNPrkML/thumbnail.jpg',
+    poster: 'media/redxplyr-cover.svg',
     previewThumbnails: {
       enabled: true,
       src: 'https://image.mux.com/lyrKpPcGfqyzeI00jZAfW6MvP6GNPrkML/storyboard.vtt',
@@ -12,44 +12,28 @@ const sources = {
   },
   video: {
     type: 'video',
-    title: 'View From A Blue Moon',
+    title: 'Flower macro study',
     ratio: '16:9',
     sources: [
       {
-        src: 'https://redxplyr.flyingdarkdev.com/static/demo/View_From_A_Blue_Moon_Trailer-576p.mp4',
-        type: 'video/mp4',
-        size: 576,
-      },
-      {
-        src: 'https://redxplyr.flyingdarkdev.com/static/demo/View_From_A_Blue_Moon_Trailer-720p.mp4',
-        type: 'video/mp4',
+        src: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.webm',
+        type: 'video/webm',
         size: 720,
       },
       {
-        src: 'https://redxplyr.flyingdarkdev.com/static/demo/View_From_A_Blue_Moon_Trailer-1080p.mp4',
+        src: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',
         type: 'video/mp4',
-        size: 1080,
-      },
-      {
-        src: 'https://redxplyr.flyingdarkdev.com/static/demo/View_From_A_Blue_Moon_Trailer-1440p.mp4',
-        type: 'video/mp4',
-        size: 1440,
+        size: 720,
       },
     ],
-    poster: 'media/View_From_A_Blue_Moon_Trailer-HD.jpg',
+    poster: 'media/redxplyr-cover.svg',
     tracks: [
       {
         kind: 'captions',
         label: 'English',
         srclang: 'en',
-        src: 'media/View_From_A_Blue_Moon_Trailer-HD.en.vtt',
+        src: 'media/redxplyr-demo.en.vtt',
         default: true,
-      },
-      {
-        kind: 'captions',
-        label: 'French',
-        srclang: 'fr',
-        src: 'media/View_From_A_Blue_Moon_Trailer-HD.fr.vtt',
       },
     ],
     previewThumbnails: {
@@ -57,13 +41,13 @@ const sources = {
       src: [],
     },
     mediaMetadata: {
-      title: 'View From A Blue Moon',
-      album: 'Sports',
-      artist: 'Brainfarm',
+      title: 'Flower macro study',
+      album: 'RedxPlyr demo',
+      artist: 'MDN interactive examples',
       artwork: [
         {
-          src: 'media/View_From_A_Blue_Moon_Trailer-HD.jpg',
-          type: 'image/jpeg',
+          src: 'media/redxplyr-cover.svg',
+          type: 'image/svg+xml',
         },
       ],
     },
@@ -71,31 +55,27 @@ const sources = {
       enabled: true,
       points: [
         {
-          time: 10,
-          label: 'First marker',
+          time: 1,
+          label: 'Open',
         },
         {
-          time: 40,
-          label: 'Second marker',
+          time: 3,
+          label: 'Bloom',
         },
         {
-          time: 120,
-          label: '<strong>Third</strong> marker',
+          time: 5,
+          label: '<strong>Loop</strong> ready',
         },
       ],
     },
   },
   audio: {
     type: 'audio',
-    title: 'Kishi Bashi &ndash; &ldquo;It All Began With A Burst&rdquo;',
+    title: 'T-Rex roar sample',
     sources: [
       {
-        src: 'https://redxplyr.flyingdarkdev.com/static/demo/Kishi_Bashi_-_It_All_Began_With_a_Burst.mp3',
-        type: 'audio/mp3',
-      },
-      {
-        src: 'https://redxplyr.flyingdarkdev.com/static/demo/Kishi_Bashi_-_It_All_Began_With_a_Burst.ogg',
-        type: 'audio/ogg',
+        src: 'https://interactive-examples.mdn.mozilla.net/media/cc0-audio/t-rex-roar.mp3',
+        type: 'audio/mpeg',
       },
     ],
   },
@@ -104,18 +84,18 @@ const sources = {
     ratio: '16:9',
     sources: [
       {
-        src: 'https://youtube.com/watch?v=bTqVqk7FSmY',
+        src: 'https://youtube.com/watch?v=aqz-KE-bpKQ',
         provider: 'youtube',
       },
     ],
     mediaMetadata: {
-      title: 'View From A Blue Moon',
-      album: 'Sports',
-      artist: 'Brainfarm',
+      title: 'Big Buck Bunny',
+      album: 'Open movie sample',
+      artist: 'Blender Foundation',
       artwork: [
         {
-          src: 'media/View_From_A_Blue_Moon_Trailer-HD.jpg',
-          type: 'image/jpeg',
+          src: 'media/redxplyr-cover.svg',
+          type: 'image/svg+xml',
         },
       ],
     },
@@ -125,7 +105,7 @@ const sources = {
     ratio: '16:9',
     sources: [
       {
-        src: 'https://vimeo.com/40648169',
+        src: 'https://vimeo.com/1084537',
         provider: 'vimeo',
       },
     ],

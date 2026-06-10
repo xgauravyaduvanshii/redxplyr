@@ -6,16 +6,25 @@
 
 .brand {
   align-items: center;
-  background: rgba(#fff, 0.72);
-  border: 1px solid rgba(#fff, 0.8);
+  background: rgba(#fff, 0.04);
+  border: 1px solid $color-border;
   border-radius: $border-radius-2x-large;
-  box-shadow: 0 12px 30px rgba(20, 28, 44, 0.08);
-  color: $color-gray-950;
+  box-shadow: 0 16px 40px rgba(#000, 0.24);
+  color: #fff;
   display: inline-flex;
   font-weight: $font-weight-black;
   gap: math.div($spacing-base, 2);
-  padding: 0.45rem 0.7rem 0.45rem 0.45rem;
+  min-width: 0;
+  padding: 0.45rem 0.75rem 0.45rem 0.45rem;
   text-decoration: none;
+}
+
+.brand__logo {
+  border-radius: $border-radius-medium;
+  display: block;
+  height: 40px;
+  object-fit: cover;
+  width: 160px;
 }
 
 .brand__mark {
@@ -37,21 +46,23 @@
 nav {
   align-items: center;
   display: flex;
+  flex-wrap: wrap;
   gap: math.div($spacing-base, 2);
+  justify-content: flex-end;
 
   a {
-    background: rgba(#fff, 0.72);
-    border: 1px solid rgba(#fff, 0.8);
+    background: rgba(#fff, 0.045);
+    border: 1px solid $color-border;
     border-radius: $border-radius-medium;
-    box-shadow: 0 12px 30px rgba(20, 28, 44, 0.06);
-    color: $color-gray-700;
+    box-shadow: 0 12px 30px rgba(#000, 0.16);
+    color: $color-gray-100;
     padding: 0.55rem 0.75rem;
     text-decoration: none;
 
     &:hover,
     &:focus {
-      border-color: $color-brand-primary;
-      color: $color-brand-primary;
+      border-color: $color-brand-secondary;
+      color: hsl(184deg 100% 78%);
       outline: 0;
     }
 

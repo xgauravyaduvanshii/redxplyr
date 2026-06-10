@@ -96,12 +96,13 @@ const sizeOptions = { showFiles: true, gzip: true };
 const regex = '(?:0|[1-9]\\d*)\\.(?:0|[1-9]\\d*)\\.(?:0|[1-9]\\d*)(?:-[\\da-z\\-]+(?:\\.[\\da-z\\-]+)*)?(?:\\+[\\da-z\\-]+(?:\\.[\\da-z\\-]+)*)?';
 const semver = new RegExp(`v${regex}`, 'gi');
 const localPath = /(..\/)?dist\//gi;
-const versionPath = `https://${jobs.cdn.domain}/${version}/`;
-const cdnPath = new RegExp(`${jobs.cdn.domain}/${regex}/`, 'gi');
+const cdnChannel = jobs.cdn.path ?? `v${version.split('.')[0]}`;
+const versionPath = `https://${jobs.cdn.domain}/${cdnChannel}/`;
+const cdnPath = new RegExp(`${jobs.cdn.domain}/(?:${regex}|v\\d+)/`, 'gi');
 
 const renameFile = rename((p) => {
   p.basename = p.basename.replace(minSuffix, '');
-  p.dirname = p.dirname.replace('.', version);
+  p.dirname = p.dirname.replace('.', cdnChannel);
 });
 
 // Check we're on the correct branch to deploy
@@ -122,7 +123,7 @@ export function prepare(done) {
 
   const { domain } = jobs.cdn;
 
-  log(`Updating version in files to ${green(bold(version))}...`);
+  log(`Updating version in files to ${green(bold(version))} and CDN channel ${green(bold(cdnChannel))}...`);
 
   // Replace versioned URLs in source
   const files = ['plyr.js', 'plyr.polyfilled.js', 'config/defaults.js'];
@@ -133,7 +134,7 @@ export function prepare(done) {
       { base: '.' },
     )
     .pipe(replace(semver, `v${version}`))
-    .pipe(replace(cdnPath, `${domain}/${version}/`))
+    .pipe(replace(cdnPath, `${domain}/${cdnChannel}/`))
     .pipe(gulp.dest('./'));
 }
 
@@ -145,7 +146,7 @@ function cdn(done) {
 
   const { domain, client, bucket } = jobs.cdn;
 
-  log(`Uploading ${green(bold(pkg.version))} to ${cyan(domain)}...`);
+  log(`Uploading ${green(bold(pkg.version))} as ${green(bold(cdnChannel))} to ${cyan(domain)}...`);
 
   // Upload to CDN
   return gulp
@@ -174,13 +175,16 @@ function demo(done) {
   // Replace versioned files in README.md
   gulp
     .src([`${root}/README.md`])
-    .pipe(replace(cdnPath, `${jobs.cdn.domain}/${version}/`))
+    .pipe(replace(cdnPath, `${jobs.cdn.domain}/${cdnChannel}/`))
     .pipe(gulp.dest(root));
 
   // Replace local file paths with remote paths in demo HTML
+  const ai = `${paths.demo}ai.html`;
   const index = `${paths.demo}index.html`;
+  const llms = `${paths.demo}llms.txt`;
+  const versionPage = `${paths.demo}${cdnChannel}/index.html`;
   const error = `${paths.demo}error.html`;
-  const pages = [index];
+  const pages = [index, ai, llms, versionPage];
 
   if (branch.isMaster) {
     pages.push(error);

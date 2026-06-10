@@ -18,7 +18,7 @@ export default antfu({
     indent: 2,
     quotes: 'single',
   },
-  ignores: ['node_modules', 'dist', 'src/js/plyr.d.ts'],
+  ignores: ['node_modules', 'dist', 'demo/v1/redxplyr*', '**/demo/v1/redxplyr*', 'src/js/plyr.d.ts'],
   languageOptions: {
     globals: {
       ...globals.browser,

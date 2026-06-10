@@ -27,10 +27,10 @@
 
 .source-button {
   align-items: flex-start;
-  background: $color-gray-50;
+  background: $color-surface-soft;
   border: 1px solid $color-border;
   border-radius: $border-radius-medium;
-  color: $color-gray-700;
+  color: $color-gray-100;
   cursor: pointer;
   display: inline-flex;
   font-weight: $font-weight-bold;
@@ -48,10 +48,10 @@
   &:hover,
   &:focus,
   &.active {
-    background: #fff;
+    background: linear-gradient(180deg, rgba($color-brand-primary, 0.14), rgba($color-brand-secondary, 0.08));
     border-color: $color-brand-primary;
-    box-shadow: 0 12px 26px rgba($color-brand-primary, 0.12);
-    color: $color-brand-primary;
+    box-shadow: 0 14px 30px rgba($color-brand-primary, 0.18);
+    color: #fff;
     outline: 0;
   }
 
@@ -86,13 +86,13 @@
 .source-button__meta {
   @include font-size($font-size-small);
 
-  color: $color-gray-500;
+  color: $color-gray-400;
   font-weight: $font-weight-medium;
   margin-top: 0.2rem;
 }
 
 .source-button.active .source-button__meta {
-  color: $color-gray-600;
+  color: $color-gray-200;
 }
 
 @media only screen and (min-width: 560px) {

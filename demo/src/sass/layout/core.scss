@@ -9,12 +9,13 @@ body {
 
 html {
   background:
-    radial-gradient(circle at top left, rgba($color-brand-primary, 0.1), transparent 34rem),
-    radial-gradient(circle at 90% 12%, rgba($color-brand-secondary, 0.1), transparent 30rem), $page-background;
+    linear-gradient(145deg, rgba($color-brand-primary, 0.16), transparent 24rem),
+    linear-gradient(180deg, hsl(246deg 20% 7%), $page-background 42rem);
   min-height: 100%;
 }
 
 body {
+  background: $page-background;
   min-height: 100%;
 }
 
@@ -35,10 +36,10 @@ body {
 }
 
 .player-panel {
-  background: $color-surface;
+  background: linear-gradient(180deg, rgba(#fff, 0.045), rgba(#fff, 0.02)), $color-surface;
   border: 1px solid $color-border;
   border-radius: $border-radius-2x-large;
-  box-shadow: 0 24px 70px rgba(20, 28, 44, 0.1);
+  box-shadow: 0 28px 80px rgba(#000, 0.38);
   min-width: 0;
   padding: $spacing-base;
 }
@@ -62,7 +63,7 @@ body {
 }
 
 .studio-copy {
-  color: $color-gray-600;
+  color: $color-text;
   margin: ($spacing-base * 0.5) 0 0;
   max-width: 58ch;
 }
@@ -95,19 +96,20 @@ body {
 }
 
 .status-pill--ok {
-  background: rgba($color-brand-secondary, 0.12);
-  color: $color-brand-secondary-deep;
+  background: rgba($color-brand-secondary, 0.14);
+  color: hsl(184deg 100% 78%);
 }
 
 .status-pill--warn {
-  background: rgba($color-brand-warm, 0.18);
-  color: $color-brand-warm-deep;
+  background: rgba($color-brand-warm, 0.15);
+  color: hsl(42deg 100% 72%);
 }
 
 .details-card {
-  background: $color-gray-50;
+  background: linear-gradient(180deg, rgba(#fff, 0.05), rgba(#fff, 0.025)), $color-surface;
   border: 1px solid $color-border;
   border-radius: $border-radius-2x-large;
+  box-shadow: 0 20px 56px rgba(#000, 0.24);
   padding: $spacing-base;
 
   h2 {
@@ -120,8 +122,10 @@ body {
 }
 
 .details-card--dark {
-  background: linear-gradient(135deg, rgba($color-brand-primary, 0.2), transparent 45%), $color-surface-strong;
-  border-color: rgba(#fff, 0.08);
+  background:
+    linear-gradient(135deg, rgba($color-brand-primary, 0.26), transparent 46%),
+    linear-gradient(180deg, rgba($color-brand-secondary, 0.12), transparent), $color-surface-strong;
+  border-color: rgba(#fff, 0.11);
   color: $color-gray-100;
 
   h2 {
@@ -130,7 +134,17 @@ body {
   }
 
   p {
-    color: $color-gray-300;
+    color: $color-gray-200;
+  }
+}
+
+.details-card--ai {
+  img {
+    border: 1px solid $color-border;
+    border-radius: $border-radius-medium;
+    display: block;
+    margin-bottom: $spacing-base;
+    width: 100%;
   }
 }
 
@@ -141,7 +155,7 @@ body {
   margin: 0;
 
   > div {
-    background: #fff;
+    background: $color-surface-soft;
     border: 1px solid $color-border;
     border-radius: $border-radius-medium;
     min-width: 0;
@@ -152,12 +166,12 @@ body {
 dt {
   @include font-size($font-size-small);
 
-  color: $color-gray-500;
+  color: $color-gray-400;
   margin-bottom: 0.25rem;
 }
 
 dd {
-  color: $color-gray-900;
+  color: $color-gray-100;
   margin: 0;
   overflow-wrap: anywhere;
 }
@@ -165,6 +179,7 @@ dd {
 pre {
   background: $color-surface-strong;
   border-radius: $border-radius-medium;
+  border: 1px solid $color-border;
   color: $color-gray-100;
   margin: 0;
   overflow: auto;
@@ -188,10 +203,10 @@ code {
 
   a {
     align-items: center;
-    background: #fff;
+    background: $color-surface-soft;
     border: 1px solid $color-border;
     border-radius: $border-radius-medium;
-    color: $color-gray-800;
+    color: $color-gray-100;
     display: inline-flex;
     font-weight: $font-weight-bold;
     justify-content: center;
@@ -201,7 +216,7 @@ code {
     &:hover,
     &:focus {
       border-color: $color-brand-primary;
-      color: $color-brand-primary;
+      color: hsl(184deg 100% 78%);
       outline: 0;
     }
 

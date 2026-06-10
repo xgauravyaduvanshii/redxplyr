@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>redxplyr AI implementation guide</title>
+    <meta
+      name="description"
+      content="AI-readable implementation guide for redxplyr, including v1 CDN URLs, setup examples, source types and options."
+    />
+    <meta name="author" content="xgauravyaduvanshii" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #08080c;
+        --panel: #111119;
+        --line: #2f3440;
+        --text: #d9e1e7;
+        --muted: #98a4ad;
+        --red: #e3223d;
+        --cyan: #18c7d7;
+        --amber: #ffcc4d;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        background:
+          linear-gradient(145deg, rgba(227, 34, 61, 0.18), transparent 30rem),
+          linear-gradient(180deg, #101018, var(--bg));
+        color: var(--text);
+        font-family:
+          Inter,
+          ui-sans-serif,
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          Segoe UI,
+          sans-serif;
+        line-height: 1.6;
+        margin: 0;
+      }
+
+      a {
+        color: #a9f8ff;
+      }
+
+      .shell {
+        margin: 0 auto;
+        max-width: 1120px;
+        min-height: 100vh;
+        padding: 24px;
+      }
+
+      .topbar {
+        align-items: center;
+        display: grid;
+        gap: 18px;
+        grid-template-columns: 1fr;
+        margin-bottom: 34px;
+      }
+
+      .logo {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        height: 54px;
+        width: 216px;
+      }
+
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      nav a,
+      .tag {
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        color: var(--text);
+        padding: 9px 12px;
+        text-decoration: none;
+      }
+
+      h1,
+      h2,
+      h3 {
+        color: #fff;
+        letter-spacing: 0;
+        line-height: 1.12;
+      }
+
+      h1 {
+        font-size: 42px;
+        margin: 0;
+      }
+
+      h2 {
+        font-size: 28px;
+        margin: 0 0 12px;
+      }
+
+      h3 {
+        font-size: 18px;
+        margin: 18px 0 8px;
+      }
+
+      p {
+        color: var(--muted);
+        margin: 0 0 16px;
+      }
+
+      .intro {
+        display: grid;
+        gap: 22px;
+        grid-template-columns: 1fr;
+        margin-bottom: 22px;
+      }
+
+      .intro img {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        width: 100%;
+      }
+
+      .grid {
+        display: grid;
+        gap: 18px;
+        grid-template-columns: 1fr;
+      }
+
+      .panel {
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.025)), var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 18px;
+      }
+
+      code,
+      pre {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      }
+
+      pre {
+        background: #08080c;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        color: #f5f7f8;
+        margin: 0 0 16px;
+        overflow: auto;
+        padding: 14px;
+      }
+
+      ul {
+        color: var(--text);
+        margin: 0;
+        padding-left: 20px;
+      }
+
+      li + li {
+        margin-top: 8px;
+      }
+
+      .tag-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin: 18px 0 0;
+      }
+
+      .tag {
+        color: var(--amber);
+        font-weight: 800;
+      }
+
+      @media (min-width: 820px) {
+        h1 {
+          font-size: 72px;
+        }
+
+        .topbar {
+          grid-template-columns: 1fr auto;
+        }
+
+        .intro {
+          align-items: center;
+          grid-template-columns: minmax(0, 1fr) 420px;
+        }
+
+        .grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="shell">
+      <header class="topbar">
+        <a href="/" aria-label="redxplyr home">
+          <img class="logo" src="/media/redxplyr-logo.svg" alt="redxplyr" />
+        </a>
+        <nav aria-label="AI guide navigation">
+          <a href="/">Demo</a>
+          <a href="/v1/">v1</a>
+          <a href="/llms.txt">llms.txt</a>
+          <a href="https://github.com/xgauravyaduvanshii/redxplyr" target="_blank" rel="noreferrer">GitHub</a>
+        </nav>
+      </header>
+
+      <main>
+        <section class="intro">
+          <div>
+            <h1>AI implementation guide for redxplyr.</h1>
+            <p>
+              This page gives agents and developers enough context to install RedxPlyr correctly, choose a source type,
+              load the v1 assets and configure accessible defaults.
+            </p>
+            <div class="tag-row" aria-label="Supported playback types">
+              <span class="tag">HTML5 video</span>
+              <span class="tag">HTML5 audio</span>
+              <span class="tag">HLS</span>
+              <span class="tag">YouTube</span>
+              <span class="tag">Vimeo</span>
+            </div>
+          </div>
+          <img src="/media/redxplyr-ai-map.svg" alt="" />
+        </section>
+
+        <section class="grid">
+          <article class="panel">
+            <h2>Use the v1 CDN</h2>
+            <pre><code>&lt;link rel="stylesheet" href="https://redxplyr.flyingdarkdev.com/v1/redxplyr.css" /&gt;
+&lt;script src="https://redxplyr.flyingdarkdev.com/v1/redxplyr.js"&gt;&lt;/script&gt;</code></pre>
+            <p>
+              When loading from the CDN, set <code>iconUrl</code> to the v1 SVG sprite so control icons render from the
+              same channel.
+            </p>
+          </article>
+
+          <article class="panel">
+            <h2>Use the package</h2>
+            <pre><code>import RedxPlyr from 'redxplyr';
+import 'redxplyr/dist/redxplyr.css';
+
+const player = new RedxPlyr('#player');</code></pre>
+            <p>Use this path for bundled applications where npm packages are preferred over global browser scripts.</p>
+          </article>
+
+          <article class="panel">
+            <h2>Markup patterns</h2>
+            <h3>HTML5 video</h3>
+            <pre><code>&lt;video id="player" playsinline controls data-poster="/media/redxplyr-cover.svg"&gt;
+  &lt;source src="video.mp4" type="video/mp4" /&gt;
+  &lt;track kind="captions" label="English" src="captions.en.vtt" srclang="en" default /&gt;
+&lt;/video&gt;</code></pre>
+            <h3>YouTube or Vimeo</h3>
+            <pre><code>&lt;div id="player" data-plyr-provider="youtube" data-plyr-embed-id="aqz-KE-bpKQ"&gt;&lt;/div&gt;</code></pre>
+          </article>
+
+          <article class="panel">
+            <h2>Recommended options</h2>
+            <pre><code>const player = new RedxPlyr('#player', {
+  iconUrl: 'https://redxplyr.flyingdarkdev.com/v1/redxplyr.svg',
+  captions: { active: true },
+  keyboard: { global: true },
+  tooltips: { controls: true },
+  fullscreen: { iosNative: true },
+});</code></pre>
+          </article>
+
+          <article class="panel">
+            <h2>Events agents can use</h2>
+            <ul>
+              <li><code>ready</code>, <code>play</code>, <code>pause</code>, <code>ended</code></li>
+              <li><code>timeupdate</code>, <code>enterfullscreen</code>, <code>exitfullscreen</code></li>
+              <li><code>captionsenabled</code>, <code>captionsdisabled</code>, <code>qualitychange</code></li>
+            </ul>
+          </article>
+
+          <article class="panel">
+            <h2>Important notes</h2>
+            <ul>
+              <li>The public CDN path is <code>/v1</code>, not a semver folder.</li>
+              <li>The internal CSS and data hooks still use Plyr-compatible names such as <code>.plyr</code>.</li>
+              <li>For HLS in non-Safari browsers, include hls.js and attach the stream to the media element.</li>
+              <li>The public domain must have valid HTTPS before remote CDN links can load in production.</li>
+            </ul>
+          </article>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

@@ -2,7 +2,8 @@
   "cdn": {
     "type": "r2",
     "bucket": "redxplyr",
-    "domain": "redxplyr.flyingdarkdev.com"
+    "domain": "redxplyr.flyingdarkdev.com",
+    "path": "v1"
   },
   "demo": {
     "type": "s3",

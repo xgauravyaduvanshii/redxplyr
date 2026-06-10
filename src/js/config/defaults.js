@@ -60,10 +60,10 @@ const defaults = {
   // Sprite (for icons)
   loadSprite: true,
   iconPrefix: 'plyr',
-  iconUrl: 'https://redxplyr.flyingdarkdev.com/3.8.4/redxplyr.svg',
+  iconUrl: 'https://redxplyr.flyingdarkdev.com/v1/redxplyr.svg',
 
   // Blank video (used to prevent errors on source change)
-  blankVideo: 'https://redxplyr.flyingdarkdev.com/static/blank.mp4',
+  blankVideo: 'https://redxplyr.flyingdarkdev.com/v1/blank.mp4',
 
   // Quality default
   quality: {

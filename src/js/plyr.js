@@ -1,6 +1,6 @@
 // ==========================================================================
 // redxplyr
-// redxplyr.js v3.8.4
+// redxplyr.js v1.0.0
 // https://github.com/xgauravyaduvanshii/redxplyr
 // License: The MIT License (MIT)
 // ==========================================================================

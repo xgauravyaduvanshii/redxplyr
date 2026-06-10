@@ -17,7 +17,8 @@ redxplyr keeps the proven Plyr playback core and updates the project identity, d
 - HLS demo support through `hls.js`
 - Captions, keyboard shortcuts, fullscreen and Picture-in-Picture support
 - Sass source files and CSS custom properties for styling
-- Versioned CDN-style assets from `redxplyr.flyingdarkdev.com`
+- Stable v1 CDN-style assets from `redxplyr.flyingdarkdev.com`
+- AI-readable install notes at `/llms.txt` and `/ai.html`
 - Modern demo UI built for the RedxPlyr brand
 
 ## Quick Start
@@ -40,8 +41,8 @@ const player = new RedxPlyr('#player');
 Or use the hosted files:
 
 ```html
-<link rel="stylesheet" href="https://redxplyr.flyingdarkdev.com/3.8.4/redxplyr.css" />
-<script src="https://redxplyr.flyingdarkdev.com/3.8.4/redxplyr.js"></script>
+<link rel="stylesheet" href="https://redxplyr.flyingdarkdev.com/v1/redxplyr.css" />
+<script src="https://redxplyr.flyingdarkdev.com/v1/redxplyr.js"></script>
 <script>
   const player = new RedxPlyr('#player');
 </script>
@@ -52,10 +53,10 @@ Or use the hosted files:
 HTML5 video:
 
 ```html
-<video id="player" playsinline controls data-poster="/static/demo/poster.jpg">
-  <source src="/static/demo/video-720p.mp4" type="video/mp4" size="720" />
-  <source src="/static/demo/video-1080p.mp4" type="video/mp4" size="1080" />
-  <track kind="captions" label="English" src="/static/demo/captions.en.vtt" srclang="en" default />
+<video id="player" playsinline controls data-poster="/media/redxplyr-cover.svg">
+  <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.webm" type="video/webm" />
+  <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4" />
+  <track kind="captions" label="English" src="/media/redxplyr-demo.en.vtt" srclang="en" default />
 </video>
 ```
 
@@ -63,20 +64,20 @@ HTML5 audio:
 
 ```html
 <audio id="player" controls>
-  <source src="/static/demo/audio.mp3" type="audio/mp3" />
+  <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-audio/t-rex-roar.mp3" type="audio/mpeg" />
 </audio>
 ```
 
 YouTube:
 
 ```html
-<div id="player" data-plyr-provider="youtube" data-plyr-embed-id="bTqVqk7FSmY"></div>
+<div id="player" data-plyr-provider="youtube" data-plyr-embed-id="aqz-KE-bpKQ"></div>
 ```
 
 Vimeo:
 
 ```html
-<div id="player" data-plyr-provider="vimeo" data-plyr-embed-id="40648169"></div>
+<div id="player" data-plyr-provider="vimeo" data-plyr-embed-id="1084537"></div>
 ```
 
 The internal DOM/CSS hooks still use the `plyr` and `data-plyr-*` naming expected by the playback core. The package, generated files, website, docs and deploy targets are branded as RedxPlyr.
@@ -108,6 +109,15 @@ The dev server serves `demo/` through BrowserSync, usually at:
 http://localhost:3000
 ```
 
+The local v1 channel is also available after `pnpm start`:
+
+```text
+http://localhost:3000/v1/
+http://localhost:3000/v1/redxplyr.css
+http://localhost:3000/v1/redxplyr.js
+http://localhost:3000/v1/redxplyr.svg
+```
+
 ## Generated Files
 
 The build creates:
@@ -120,6 +130,9 @@ The build creates:
 - `dist/redxplyr.svg`
 - `demo/dist/demo.js`
 - `demo/dist/demo.css`
+- `demo/v1/redxplyr.css`
+- `demo/v1/redxplyr.js`
+- `demo/v1/redxplyr.svg`
 
 Generated `dist/`, `demo/dist/` and dependency folders are ignored by Git.
 
@@ -127,10 +140,10 @@ Generated `dist/`, `demo/dist/` and dependency folders are ignored by Git.
 
 Deployment config lives in `deploy.json`.
 
-Both the demo and versioned CDN-style assets are configured to use:
+Both the demo and v1 CDN-style assets are configured to use:
 
 ```text
-redxplyr.flyingdarkdev.com
+redxplyr.flyingdarkdev.com/v1
 ```
 
 The deploy task:
@@ -150,7 +163,7 @@ const player = new RedxPlyr('#player', {
   controls: ['play-large', 'play', 'progress', 'current-time', 'mute', 'volume', 'settings', 'fullscreen'],
   captions: { active: true },
   keyboard: { global: true },
-  iconUrl: 'https://redxplyr.flyingdarkdev.com/3.8.4/redxplyr.svg',
+  iconUrl: 'https://redxplyr.flyingdarkdev.com/v1/redxplyr.svg',
 });
 ```
 
@@ -168,6 +181,8 @@ Primary styling can be changed with CSS custom properties:
 | Item | Value |
 | --- | --- |
 | Project | redxplyr |
+| Version | 1.0.0 |
+| CDN channel | https://redxplyr.flyingdarkdev.com/v1 |
 | Author | xgauravyaduvanshii |
 | Email | xgauravyaduvanshii@gmail.com |
 | Website | https://redxplyr.flyingdarkdev.com |
