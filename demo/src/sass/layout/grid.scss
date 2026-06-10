@@ -3,9 +3,11 @@
 // ==========================================================================
 
 .topbar {
-  align-items: center;
+  align-items: flex-start;
   display: flex;
   gap: $spacing-base;
   justify-content: space-between;
   min-height: 54px;
+  min-width: 0;
+  flex-wrap: wrap;
 }

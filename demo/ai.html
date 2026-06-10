@@ -41,6 +41,7 @@
           sans-serif;
         line-height: 1.6;
         margin: 0;
+        overflow-x: hidden;
       }
 
       a {
@@ -60,12 +61,14 @@
         gap: 18px;
         grid-template-columns: 1fr;
         margin-bottom: 34px;
+        min-width: 0;
       }
 
       .logo {
         border: 1px solid var(--line);
         border-radius: 8px;
         height: 54px;
+        max-width: 100%;
         width: 216px;
       }
 
@@ -93,8 +96,9 @@
       }
 
       h1 {
-        font-size: 42px;
+        font-size: 40px;
         margin: 0;
+        overflow-wrap: anywhere;
       }
 
       h2 {
@@ -135,6 +139,7 @@
         background: linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.025)), var(--panel);
         border: 1px solid var(--line);
         border-radius: 8px;
+        min-width: 0;
         padding: 18px;
       }
 
@@ -177,7 +182,7 @@
 
       @media (min-width: 820px) {
         h1 {
-          font-size: 72px;
+          font-size: 64px;
         }
 
         .topbar {

@@ -42,6 +42,7 @@
           sans-serif;
         line-height: 1.55;
         margin: 0;
+        overflow-x: hidden;
       }
 
       a {
@@ -66,12 +67,14 @@
         align-items: center;
         grid-template-columns: 1fr;
         margin-bottom: 36px;
+        min-width: 0;
       }
 
       .logo {
         border: 1px solid var(--line);
         border-radius: 8px;
         height: 54px;
+        max-width: 100%;
         width: 216px;
       }
 
@@ -99,7 +102,8 @@
       }
 
       h1 {
-        font-size: 42px;
+        font-size: 40px;
+        overflow-wrap: anywhere;
       }
 
       h2 {
@@ -130,6 +134,7 @@
         background: linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.025)), var(--panel);
         border: 1px solid var(--line);
         border-radius: 8px;
+        min-width: 0;
         padding: 18px;
       }
 
@@ -137,6 +142,10 @@
         border: 1px solid var(--line);
         border-radius: 8px;
         overflow: hidden;
+      }
+
+      .player-wrap .plyr {
+        max-width: 100%;
       }
 
       .grid {
@@ -170,6 +179,11 @@
         display: flex;
         gap: 10px;
         justify-content: space-between;
+        min-width: 0;
+      }
+
+      .asset-list code {
+        overflow-wrap: anywhere;
       }
 
       .asset-list span {
@@ -179,7 +193,7 @@
 
       @media (min-width: 760px) {
         h1 {
-          font-size: 72px;
+          font-size: 64px;
         }
 
         .topbar,
@@ -271,7 +285,7 @@
         window.player = new RedxPlyr('#player', {
           iconUrl: 'redxplyr.svg',
           captions: { active: true },
-          tooltips: { controls: true },
+          controls: ['play-large', 'play', 'progress', 'fullscreen'],
         });
       });
     </script>

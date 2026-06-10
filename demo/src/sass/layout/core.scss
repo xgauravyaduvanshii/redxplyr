@@ -23,7 +23,8 @@ body {
   margin: 0 auto;
   max-width: $container-max-width;
   min-height: 100vh;
-  padding: $spacing-base;
+  overflow-x: hidden;
+  padding: ($spacing-base * 1.25) $spacing-base;
   width: 100%;
 }
 
@@ -48,6 +49,7 @@ body {
   align-content: start;
   display: grid;
   gap: $spacing-base;
+  min-width: 0;
 }
 
 .studio-header {
@@ -110,6 +112,8 @@ body {
   border: 1px solid $color-border;
   border-radius: $border-radius-2x-large;
   box-shadow: 0 20px 56px rgba(#000, 0.24);
+  min-width: 0;
+  overflow: hidden;
   padding: $spacing-base;
 
   h2 {
@@ -129,6 +133,8 @@ body {
   color: $color-gray-100;
 
   h2 {
+    @include font-size(22);
+
     color: #fff;
     overflow-wrap: anywhere;
   }
@@ -151,7 +157,7 @@ body {
 .detail-grid {
   display: grid;
   gap: ($spacing-base * 0.5);
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: 1fr;
   margin: 0;
 
   > div {
@@ -182,6 +188,7 @@ pre {
   border: 1px solid $color-border;
   color: $color-gray-100;
   margin: 0;
+  max-width: 100%;
   overflow: auto;
   padding: $spacing-base;
 }
@@ -232,11 +239,15 @@ code {
   }
 
   .experience {
-    grid-template-columns: minmax(0, 1.6fr) minmax(320px, 0.8fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 380px);
   }
 
   .studio-header {
     align-items: end;
     grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .detail-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
