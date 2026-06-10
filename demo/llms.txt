@@ -39,12 +39,12 @@ The package version is 1.0.0. The CDN channel is v1.
 ## Package Setup
 
 ```bash
-pnpm add redxplyr
+pnpm add @cloudnest/redxplyr
 ```
 
 ```js
-import RedxPlyr from 'redxplyr';
-import 'redxplyr/dist/redxplyr.css';
+import RedxPlyr from '@cloudnest/redxplyr';
+import '@cloudnest/redxplyr/dist/redxplyr.css';
 
 const player = new RedxPlyr('#player', {
   captions: { active: true },

@@ -26,14 +26,14 @@ redxplyr keeps the proven Plyr playback core and updates the project identity, d
 Install from the package once published:
 
 ```bash
-pnpm add redxplyr
+pnpm add @cloudnest/redxplyr
 ```
 
 Use it as an ES module:
 
 ```js
-import RedxPlyr from 'redxplyr';
-import 'redxplyr/dist/redxplyr.css';
+import RedxPlyr from '@cloudnest/redxplyr';
+import '@cloudnest/redxplyr/dist/redxplyr.css';
 
 const player = new RedxPlyr('#player');
 ```

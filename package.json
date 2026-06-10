@@ -1,5 +1,5 @@
 {
-  "name": "redxplyr",
+  "name": "@cloudnest/redxplyr",
   "type": "module",
   "version": "1.0.0",
   "description": "A polished, accessible and customizable HTML5, YouTube, Vimeo and HLS media player",
