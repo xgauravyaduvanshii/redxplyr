@@ -1,0 +1,63 @@
+// ==========================================================================
+// Examples
+// ==========================================================================
+
+@use 'sass:math';
+
+// Example players
+.plyr {
+  border-radius: $border-radius-2x-large;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.16);
+  margin: 0 auto;
+
+  &.plyr--audio {
+    max-width: 480px;
+  }
+}
+
+.plyr__video-wrapper::after {
+  border: 1px solid rgba(#000, 0.15);
+  border-bottom-color: rgba(#000, 0.25);
+  border-radius: inherit;
+  content: '';
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+  z-index: 3;
+}
+
+.media-frame {
+  background: $color-gray-950;
+  border-radius: $border-radius-2x-large;
+  min-height: 220px;
+  padding: math.div($spacing-base, 2);
+}
+
+.source-credit {
+  color: $color-gray-500;
+  margin-top: $spacing-base;
+  min-height: 24px;
+  text-align: center;
+}
+
+// Style full supported player
+.plyr__cite {
+  color: $color-gray-500;
+
+  small {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+  }
+
+  .icon {
+    margin-right: math.div($spacing-base, 6);
+  }
+}
+
+.plyr__cite--mux .icon {
+  height: 20px;
+  width: 53px;
+}

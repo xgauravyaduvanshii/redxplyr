@@ -1,0 +1,47 @@
+// ==========================================================================
+// Colors
+// ==========================================================================
+
+// Grayscale
+$color-gray-950: hsl(225deg 18% 9%);
+$color-gray-900: hsl(224deg 18% 13%);
+$color-gray-800: hsl(222deg 16% 20%);
+$color-gray-700: hsl(220deg 14% 30%);
+$color-gray-600: hsl(218deg 12% 42%);
+$color-gray-500: hsl(216deg 11% 55%);
+$color-gray-400: hsl(214deg 14% 68%);
+$color-gray-300: hsl(212deg 20% 80%);
+$color-gray-200: hsl(210deg 26% 89%);
+$color-gray-100: hsl(210deg 32% 95%);
+$color-gray-50: hsl(210deg 40% 98%);
+
+// Branding
+$color-brand-primary: hsl(354deg 82% 52%);
+$color-brand-secondary: hsl(188deg 76% 44%);
+$color-brand-ink: $color-gray-950;
+
+// Text
+$color-text: $color-gray-700;
+$color-headings: $color-brand-ink;
+
+// Brands
+$color-github: $color-gray-900;
+
+// Elements
+$color-link: $color-brand-primary;
+
+// Background
+$color-background: hsl(210deg 32% 96%);
+$color-surface: #fff;
+$color-surface-strong: hsl(220deg 20% 12%);
+$color-border: hsl(214deg 22% 88%);
+
+// Buttons
+$color-button-background: $color-brand-primary;
+$color-button-text: #fff;
+$color-button-background-hover: hsl(354deg 78% 45%);
+$color-button-count-background: #fff;
+$color-button-count-text: $color-gray-600;
+
+// Focus
+$focus-default-color: $color-brand-primary;

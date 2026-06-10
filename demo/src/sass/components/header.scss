@@ -1,0 +1,55 @@
+// ==========================================================================
+// Header
+// ==========================================================================
+
+@use 'sass:math';
+
+.brand {
+  align-items: center;
+  color: $color-gray-950;
+  display: inline-flex;
+  font-weight: $font-weight-black;
+  gap: math.div($spacing-base, 2);
+  text-decoration: none;
+}
+
+.brand__mark {
+  align-items: center;
+  background: $color-brand-primary;
+  border-radius: $border-radius-medium;
+  color: #fff;
+  display: inline-flex;
+  height: 38px;
+  justify-content: center;
+  line-height: 1;
+  width: 38px;
+}
+
+.brand__text {
+  @include font-size($font-size-large);
+}
+
+nav {
+  align-items: center;
+  display: flex;
+  gap: math.div($spacing-base, 2);
+
+  a {
+    border: 1px solid $color-border;
+    border-radius: $border-radius-medium;
+    color: $color-gray-700;
+    padding: 0.55rem 0.75rem;
+    text-decoration: none;
+
+    &:hover,
+    &:focus {
+      border-color: $color-brand-primary;
+      color: $color-brand-primary;
+      outline: 0;
+    }
+
+    &:focus-visible {
+      @include focus-visible($color-brand-primary);
+    }
+  }
+}

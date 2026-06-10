@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>redxplyr - Accessible HTML5, YouTube, Vimeo and HLS media player</title>
+    <meta
+      name="description"
+      property="og:description"
+      content="redxplyr is a polished, accessible media player for HTML5 video, audio, YouTube, Vimeo and HLS."
+    />
+    <meta name="author" content="xgauravyaduvanshii" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <link rel="icon" href="https://redxplyr.flyingdarkdev.com/static/icons/favicon.ico" />
+    <link rel="icon" type="image/png" href="https://redxplyr.flyingdarkdev.com/static/icons/32x32.png" sizes="32x32" />
+    <link rel="icon" type="image/png" href="https://redxplyr.flyingdarkdev.com/static/icons/16x16.png" sizes="16x16" />
+    <link rel="apple-touch-icon" sizes="180x180" href="https://redxplyr.flyingdarkdev.com/static/icons/180x180.png" />
+
+    <meta property="og:title" content="redxplyr - Accessible media player" />
+    <meta property="og:site_name" content="redxplyr" />
+    <meta property="og:url" content="https://redxplyr.flyingdarkdev.com" />
+    <meta property="og:image" content="https://redxplyr.flyingdarkdev.com/static/icons/1200x630.png" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="redxplyr" />
+    <meta name="twitter:description" content="Accessible HTML5, YouTube, Vimeo and HLS media player." />
+
+    <link rel="stylesheet" href="dist/demo.css" />
+
+    <link
+      rel="preload"
+      as="font"
+      crossorigin
+      type="font/woff2"
+      href="https://redxplyr.flyingdarkdev.com/static/fonts/gordita-medium.woff2"
+    />
+    <link
+      rel="preload"
+      as="font"
+      crossorigin
+      type="font/woff2"
+      href="https://redxplyr.flyingdarkdev.com/static/fonts/gordita-bold.woff2"
+    />
+  </head>
+
+  <body>
+    <div class="app-shell">
+      <header class="topbar" aria-label="redxplyr project header">
+        <a class="brand" href="https://redxplyr.flyingdarkdev.com" aria-label="redxplyr home">
+          <span class="brand__mark" aria-hidden="true">RX</span>
+          <span class="brand__text">redxplyr</span>
+        </a>
+
+        <nav aria-label="Project links">
+          <a href="https://github.com/xgauravyaduvanshii/redxplyr" target="_blank" rel="noreferrer">GitHub</a>
+          <a href="mailto:xgauravyaduvanshii@gmail.com">Contact</a>
+        </nav>
+      </header>
+
+      <main class="experience">
+        <section class="player-panel" aria-label="Media player demo">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Live demo</p>
+              <h1>redxplyr</h1>
+            </div>
+            <p class="panel-summary">One player surface for local media, streaming, YouTube and Vimeo.</p>
+          </div>
+
+          <div class="source-tabs" aria-label="Choose media source">
+            <button type="button" class="source-button" data-source="video">
+              <span class="source-button__dot" aria-hidden="true"></span>
+              Video
+            </button>
+            <button type="button" class="source-button" data-source="audio">
+              <span class="source-button__dot" aria-hidden="true"></span>
+              Audio
+            </button>
+            <button type="button" class="source-button" data-source="mux">
+              <span class="source-button__dot" aria-hidden="true"></span>
+              HLS
+            </button>
+            <button type="button" class="source-button" data-source="youtube">
+              <span class="source-button__dot" aria-hidden="true"></span>
+              YouTube
+            </button>
+            <button type="button" class="source-button" data-source="vimeo">
+              <span class="source-button__dot" aria-hidden="true"></span>
+              Vimeo
+            </button>
+          </div>
+
+          <div class="media-frame" id="container">
+            <video
+              controls
+              crossorigin
+              playsinline
+              data-poster="https://redxplyr.flyingdarkdev.com/static/demo/View_From_A_Blue_Moon_Trailer-HD.jpg"
+              id="player"
+            >
+              <source
+                src="https://redxplyr.flyingdarkdev.com/static/demo/View_From_A_Blue_Moon_Trailer-576p.mp4"
+                type="video/mp4"
+                size="576"
+              />
+              <source
+                src="https://redxplyr.flyingdarkdev.com/static/demo/View_From_A_Blue_Moon_Trailer-720p.mp4"
+                type="video/mp4"
+                size="720"
+              />
+              <source
+                src="https://redxplyr.flyingdarkdev.com/static/demo/View_From_A_Blue_Moon_Trailer-1080p.mp4"
+                type="video/mp4"
+                size="1080"
+              />
+              <track
+                kind="captions"
+                label="English"
+                srclang="en"
+                src="https://redxplyr.flyingdarkdev.com/static/demo/View_From_A_Blue_Moon_Trailer-HD.en.vtt"
+                default
+              />
+              <track
+                kind="captions"
+                label="French"
+                srclang="fr"
+                src="https://redxplyr.flyingdarkdev.com/static/demo/View_From_A_Blue_Moon_Trailer-HD.fr.vtt"
+              />
+              <a href="https://redxplyr.flyingdarkdev.com/static/demo/View_From_A_Blue_Moon_Trailer-576p.mp4" download>
+                Download
+              </a>
+            </video>
+            <video
+              controls
+              crossorigin
+              playsinline
+              data-poster="https://redxplyr.flyingdarkdev.com/static/demo/View_From_A_Blue_Moon_Trailer-HD.jpg"
+              id="player-hls"
+              hidden
+            ></video>
+          </div>
+
+          <ul class="source-credit">
+            <li class="plyr__cite plyr__cite--video" hidden>
+              <small>HTML5 video source: View From A Blue Moon by Brainfarm</small>
+            </li>
+            <li class="plyr__cite plyr__cite--audio" hidden>
+              <small>HTML5 audio source: Kishi Bashi, It All Began With A Burst</small>
+            </li>
+            <li class="plyr__cite plyr__cite--mux" hidden>
+              <small>HLS stream powered by Mux sample media</small>
+            </li>
+            <li class="plyr__cite plyr__cite--youtube" hidden>
+              <small>YouTube source: View From A Blue Moon</small>
+            </li>
+            <li class="plyr__cite plyr__cite--vimeo" hidden>
+              <small>Vimeo source: Toob, Wavaphon music video</small>
+            </li>
+          </ul>
+        </section>
+
+        <aside class="details-panel" aria-label="Project details">
+          <p class="eyebrow">Fork details</p>
+          <h2>Built for redxplyr.flyingdarkdev.com</h2>
+          <p>
+            redxplyr keeps a reliable playback core and wraps it in a sharper branded demo, updated package metadata,
+            and a single-domain deploy target.
+          </p>
+
+          <dl class="detail-grid">
+            <div>
+              <dt>Package</dt>
+              <dd>redxplyr</dd>
+            </div>
+            <div>
+              <dt>Owner</dt>
+              <dd>xgauravyaduvanshii</dd>
+            </div>
+            <div>
+              <dt>Domain</dt>
+              <dd>redxplyr.flyingdarkdev.com</dd>
+            </div>
+            <div>
+              <dt>Version</dt>
+              <dd>3.8.4</dd>
+            </div>
+          </dl>
+
+          <pre><code>import RedxPlyr from 'redxplyr';
+
+const player = new RedxPlyr('#player');</code></pre>
+        </aside>
+      </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@1"></script>
+    <script src="dist/demo.js" crossorigin="anonymous"></script>
+  </body>
+</html>

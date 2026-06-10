@@ -1,0 +1,11 @@
+// ==========================================================================
+// Page shell
+// ==========================================================================
+
+.topbar {
+  align-items: center;
+  display: flex;
+  gap: $spacing-base;
+  justify-content: space-between;
+  min-height: 54px;
+}

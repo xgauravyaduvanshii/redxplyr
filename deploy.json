@@ -1,0 +1,13 @@
+{
+  "cdn": {
+    "type": "r2",
+    "bucket": "redxplyr",
+    "domain": "redxplyr.flyingdarkdev.com"
+  },
+  "demo": {
+    "type": "s3",
+    "bucket": "redxplyr.flyingdarkdev.com",
+    "domain": "redxplyr.flyingdarkdev.com",
+    "region": "us-west-1"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "redxplyr-demo",
+  "version": "1.0.0",
+  "description": "Demo for redxplyr",
+  "author": "xgauravyaduvanshii <xgauravyaduvanshii@gmail.com>",
+  "homepage": "https://redxplyr.flyingdarkdev.com",
+  "dependencies": {
+    "core-js": "^3.45.1",
+    "custom-event-polyfill": "^1.0.7",
+    "url-polyfill": "^1.1.13"
+  }
+}

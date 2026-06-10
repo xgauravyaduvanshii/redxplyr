@@ -1,0 +1,6 @@
+tasks:
+  - before: pnpm install
+    command: pnpm start
+ports:
+  - port: 3000
+    onOpen: open-preview
