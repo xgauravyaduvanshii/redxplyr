@@ -16,8 +16,12 @@ $color-gray-100: hsl(210deg 32% 95%);
 $color-gray-50: hsl(210deg 40% 98%);
 
 // Branding
-$color-brand-primary: hsl(354deg 82% 52%);
-$color-brand-secondary: hsl(188deg 76% 44%);
+$color-brand-primary: hsl(354deg 78% 49%);
+$color-brand-primary-deep: hsl(354deg 78% 37%);
+$color-brand-secondary: hsl(188deg 74% 39%);
+$color-brand-secondary-deep: hsl(188deg 74% 27%);
+$color-brand-warm: hsl(42deg 87% 56%);
+$color-brand-warm-deep: hsl(42deg 87% 28%);
 $color-brand-ink: $color-gray-950;
 
 // Text
@@ -31,10 +35,11 @@ $color-github: $color-gray-900;
 $color-link: $color-brand-primary;
 
 // Background
-$color-background: hsl(210deg 32% 96%);
+$color-background: hsl(210deg 30% 97%);
 $color-surface: #fff;
 $color-surface-strong: hsl(220deg 20% 12%);
 $color-border: hsl(214deg 22% 88%);
+$color-border-strong: hsl(216deg 18% 78%);
 
 // Buttons
 $color-button-background: $color-brand-primary;

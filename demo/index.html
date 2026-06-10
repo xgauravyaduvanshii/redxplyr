@@ -11,11 +11,6 @@
     <meta name="author" content="xgauravyaduvanshii" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <link rel="icon" href="https://redxplyr.flyingdarkdev.com/static/icons/favicon.ico" />
-    <link rel="icon" type="image/png" href="https://redxplyr.flyingdarkdev.com/static/icons/32x32.png" sizes="32x32" />
-    <link rel="icon" type="image/png" href="https://redxplyr.flyingdarkdev.com/static/icons/16x16.png" sizes="16x16" />
-    <link rel="apple-touch-icon" sizes="180x180" href="https://redxplyr.flyingdarkdev.com/static/icons/180x180.png" />
-
     <meta property="og:title" content="redxplyr - Accessible media player" />
     <meta property="og:site_name" content="redxplyr" />
     <meta property="og:url" content="https://redxplyr.flyingdarkdev.com" />
@@ -26,21 +21,6 @@
     <meta name="twitter:description" content="Accessible HTML5, YouTube, Vimeo and HLS media player." />
 
     <link rel="stylesheet" href="dist/demo.css" />
-
-    <link
-      rel="preload"
-      as="font"
-      crossorigin
-      type="font/woff2"
-      href="https://redxplyr.flyingdarkdev.com/static/fonts/gordita-medium.woff2"
-    />
-    <link
-      rel="preload"
-      as="font"
-      crossorigin
-      type="font/woff2"
-      href="https://redxplyr.flyingdarkdev.com/static/fonts/gordita-bold.woff2"
-    />
   </head>
 
   <body>
@@ -59,34 +39,56 @@
 
       <main class="experience">
         <section class="player-panel" aria-label="Media player demo">
-          <div class="panel-heading">
+          <div class="studio-header">
             <div>
-              <p class="eyebrow">Live demo</p>
+              <p class="eyebrow">Media studio</p>
               <h1>redxplyr</h1>
+              <p class="studio-copy">
+                A clean player surface for streaming, local media and embeds, tuned for the RedxPlyr fork.
+              </p>
             </div>
-            <p class="panel-summary">One player surface for local media, streaming, YouTube and Vimeo.</p>
+
+            <div class="status-stack" aria-label="Build status">
+              <span class="status-pill status-pill--ok">Local build ready</span>
+              <span class="status-pill status-pill--warn">CDN SSL pending</span>
+            </div>
           </div>
 
           <div class="source-tabs" aria-label="Choose media source">
+            <button type="button" class="source-button" data-source="mux">
+              <span class="source-button__dot" aria-hidden="true"></span>
+              <span>
+                <span class="source-button__label">HLS</span>
+                <span class="source-button__meta">Streaming</span>
+              </span>
+            </button>
             <button type="button" class="source-button" data-source="video">
               <span class="source-button__dot" aria-hidden="true"></span>
-              Video
+              <span>
+                <span class="source-button__label">Video</span>
+                <span class="source-button__meta">MP4</span>
+              </span>
             </button>
             <button type="button" class="source-button" data-source="audio">
               <span class="source-button__dot" aria-hidden="true"></span>
-              Audio
-            </button>
-            <button type="button" class="source-button" data-source="mux">
-              <span class="source-button__dot" aria-hidden="true"></span>
-              HLS
+              <span>
+                <span class="source-button__label">Audio</span>
+                <span class="source-button__meta">HTML5</span>
+              </span>
             </button>
             <button type="button" class="source-button" data-source="youtube">
               <span class="source-button__dot" aria-hidden="true"></span>
-              YouTube
+              <span>
+                <span class="source-button__label">YouTube</span>
+                <span class="source-button__meta">Embed</span>
+              </span>
             </button>
             <button type="button" class="source-button" data-source="vimeo">
               <span class="source-button__dot" aria-hidden="true"></span>
-              Vimeo
+              <span>
+                <span class="source-button__label">Vimeo</span>
+                <span class="source-button__meta">Embed</span>
+              </span>
             </button>
           </div>
 
@@ -95,7 +97,7 @@
               controls
               crossorigin
               playsinline
-              data-poster="https://redxplyr.flyingdarkdev.com/static/demo/View_From_A_Blue_Moon_Trailer-HD.jpg"
+              data-poster="media/View_From_A_Blue_Moon_Trailer-HD.jpg"
               id="player"
             >
               <source
@@ -117,15 +119,10 @@
                 kind="captions"
                 label="English"
                 srclang="en"
-                src="https://redxplyr.flyingdarkdev.com/static/demo/View_From_A_Blue_Moon_Trailer-HD.en.vtt"
+                src="media/View_From_A_Blue_Moon_Trailer-HD.en.vtt"
                 default
               />
-              <track
-                kind="captions"
-                label="French"
-                srclang="fr"
-                src="https://redxplyr.flyingdarkdev.com/static/demo/View_From_A_Blue_Moon_Trailer-HD.fr.vtt"
-              />
+              <track kind="captions" label="French" srclang="fr" src="media/View_From_A_Blue_Moon_Trailer-HD.fr.vtt" />
               <a href="https://redxplyr.flyingdarkdev.com/static/demo/View_From_A_Blue_Moon_Trailer-576p.mp4" download>
                 Download
               </a>
@@ -134,21 +131,21 @@
               controls
               crossorigin
               playsinline
-              data-poster="https://redxplyr.flyingdarkdev.com/static/demo/View_From_A_Blue_Moon_Trailer-HD.jpg"
+              data-poster="media/View_From_A_Blue_Moon_Trailer-HD.jpg"
               id="player-hls"
               hidden
             ></video>
           </div>
 
           <ul class="source-credit">
-            <li class="plyr__cite plyr__cite--video" hidden>
-              <small>HTML5 video source: View From A Blue Moon by Brainfarm</small>
-            </li>
-            <li class="plyr__cite plyr__cite--audio" hidden>
-              <small>HTML5 audio source: Kishi Bashi, It All Began With A Burst</small>
-            </li>
             <li class="plyr__cite plyr__cite--mux" hidden>
               <small>HLS stream powered by Mux sample media</small>
+            </li>
+            <li class="plyr__cite plyr__cite--video" hidden>
+              <small>HTML5 video source: RedxPlyr CDN MP4 files</small>
+            </li>
+            <li class="plyr__cite plyr__cite--audio" hidden>
+              <small>HTML5 audio source: RedxPlyr CDN audio files</small>
             </li>
             <li class="plyr__cite plyr__cite--youtube" hidden>
               <small>YouTube source: View From A Blue Moon</small>
@@ -160,12 +157,14 @@
         </section>
 
         <aside class="details-panel" aria-label="Project details">
-          <p class="eyebrow">Fork details</p>
-          <h2>Built for redxplyr.flyingdarkdev.com</h2>
-          <p>
-            redxplyr keeps a reliable playback core and wraps it in a sharper branded demo, updated package metadata,
-            and a single-domain deploy target.
-          </p>
+          <div class="details-card details-card--dark">
+            <p class="eyebrow">Domain check</p>
+            <h2>redxplyr.flyingdarkdev.com</h2>
+            <p>
+              DNS resolves, but HTTPS is returning a TLS error right now. The local demo is using HLS and local poster
+              assets for a clean test run.
+            </p>
+          </div>
 
           <dl class="detail-grid">
             <div>
@@ -177,8 +176,8 @@
               <dd>xgauravyaduvanshii</dd>
             </div>
             <div>
-              <dt>Domain</dt>
-              <dd>redxplyr.flyingdarkdev.com</dd>
+              <dt>Build</dt>
+              <dd>redxplyr.*</dd>
             </div>
             <div>
               <dt>Version</dt>
@@ -186,9 +185,17 @@
             </div>
           </dl>
 
-          <pre><code>import RedxPlyr from 'redxplyr';
+          <div class="details-card">
+            <p class="eyebrow">Use it</p>
+            <pre><code>import RedxPlyr from 'redxplyr';
 
 const player = new RedxPlyr('#player');</code></pre>
+          </div>
+
+          <div class="quick-links" aria-label="Quick links">
+            <a href="https://github.com/xgauravyaduvanshii/redxplyr" target="_blank" rel="noreferrer">Repository</a>
+            <a href="mailto:xgauravyaduvanshii@gmail.com">Email</a>
+          </div>
         </aside>
       </main>
     </div>

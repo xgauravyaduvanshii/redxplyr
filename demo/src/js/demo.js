@@ -42,8 +42,8 @@ const commonConfig = {
     const historySupport = Boolean(window.history && window.history.pushState);
     let currentType = window.location.hash.substring(1);
     const hasInitialType = Boolean(currentType);
-    // If there's no current type set, assume video
-    if (!hasInitialType) currentType = 'video';
+    // If there's no current type set, use the resilient streaming demo.
+    if (!hasInitialType) currentType = 'mux';
 
     // Setup the player as video by default
     const player = new Plyr(selector, {
@@ -97,7 +97,7 @@ const commonConfig = {
     // Set a new source
     function setSource(type, init) {
       // Bail if new type isn't known, it's the current type, or current type is empty (video is default) and new type is video
-      if (!types.includes(type) || (!init && type === currentType) || (!currentType.length && type === 'video')) {
+      if (!types.includes(type) || (!init && type === currentType) || (!currentType.length && type === 'mux')) {
         return;
       }
 

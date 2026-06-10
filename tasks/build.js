@@ -205,6 +205,9 @@ export function serve() {
   return bs.init({
     server: {
       baseDir: paths.demo.root,
+      routes: {
+        '/3.8.4': paths.plyr.output,
+      },
     },
     notify: false,
     watch: true,

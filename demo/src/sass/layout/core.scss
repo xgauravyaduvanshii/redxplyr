@@ -2,15 +2,15 @@
 // Core
 // ==========================================================================
 
-@use 'sass:math';
-
 html,
 body {
   width: 100%;
 }
 
 html {
-  background: $page-background;
+  background:
+    radial-gradient(circle at top left, rgba($color-brand-primary, 0.1), transparent 34rem),
+    radial-gradient(circle at 90% 12%, rgba($color-brand-secondary, 0.1), transparent 30rem), $page-background;
   min-height: 100%;
 }
 
@@ -34,38 +34,37 @@ body {
   margin-top: $spacing-base;
 }
 
-.player-panel,
-.details-panel {
+.player-panel {
   background: $color-surface;
   border: 1px solid $color-border;
   border-radius: $border-radius-2x-large;
-  box-shadow: 0 18px 40px rgba(20, 28, 44, 0.08);
-}
-
-.player-panel {
+  box-shadow: 0 24px 70px rgba(20, 28, 44, 0.1);
   min-width: 0;
   padding: $spacing-base;
 }
 
 .details-panel {
-  padding: $spacing-base;
+  align-content: start;
+  display: grid;
+  gap: $spacing-base;
 }
 
-.panel-heading {
+.studio-header {
   align-items: start;
   display: grid;
-  gap: math.div($spacing-base, 2);
+  gap: $spacing-base;
   grid-template-columns: 1fr;
-  margin-bottom: $spacing-base;
+  margin-bottom: ($spacing-base * 1.25);
 
   h1 {
     margin-bottom: 0;
   }
 }
 
-.panel-summary {
+.studio-copy {
   color: $color-gray-600;
-  margin: 0;
+  margin: ($spacing-base * 0.5) 0 0;
+  max-width: 58ch;
 }
 
 .eyebrow {
@@ -74,22 +73,79 @@ body {
   color: $color-brand-primary;
   font-weight: $font-weight-bold;
   letter-spacing: 0;
-  margin: 0 0 math.div($spacing-base, 4);
+  margin: 0 0 ($spacing-base * 0.25);
   text-transform: uppercase;
+}
+
+.status-stack {
+  align-items: start;
+  display: flex;
+  flex-wrap: wrap;
+  gap: ($spacing-base * 0.5);
+}
+
+.status-pill {
+  @include font-size($font-size-small);
+
+  border-radius: 999px;
+  display: inline-flex;
+  font-weight: $font-weight-bold;
+  line-height: 1;
+  padding: 0.55rem 0.7rem;
+}
+
+.status-pill--ok {
+  background: rgba($color-brand-secondary, 0.12);
+  color: $color-brand-secondary-deep;
+}
+
+.status-pill--warn {
+  background: rgba($color-brand-warm, 0.18);
+  color: $color-brand-warm-deep;
+}
+
+.details-card {
+  background: $color-gray-50;
+  border: 1px solid $color-border;
+  border-radius: $border-radius-2x-large;
+  padding: $spacing-base;
+
+  h2 {
+    margin-top: 0;
+  }
+
+  p:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.details-card--dark {
+  background: linear-gradient(135deg, rgba($color-brand-primary, 0.2), transparent 45%), $color-surface-strong;
+  border-color: rgba(#fff, 0.08);
+  color: $color-gray-100;
+
+  h2 {
+    color: #fff;
+    overflow-wrap: anywhere;
+  }
+
+  p {
+    color: $color-gray-300;
+  }
 }
 
 .detail-grid {
   display: grid;
-  gap: math.div($spacing-base, 2);
+  gap: ($spacing-base * 0.5);
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  margin: $spacing-base 0;
+  margin: 0;
 
   > div {
-    background: $color-gray-50;
+    background: #fff;
     border: 1px solid $color-border;
     border-radius: $border-radius-medium;
     min-width: 0;
-    padding: math.div($spacing-base, 1.5);
+    padding: ($spacing-base * 0.6667);
   }
 }
 
@@ -125,6 +181,36 @@ code {
     monospace;
 }
 
+.quick-links {
+  display: grid;
+  gap: ($spacing-base * 0.5);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  a {
+    align-items: center;
+    background: #fff;
+    border: 1px solid $color-border;
+    border-radius: $border-radius-medium;
+    color: $color-gray-800;
+    display: inline-flex;
+    font-weight: $font-weight-bold;
+    justify-content: center;
+    min-height: 42px;
+    text-decoration: none;
+
+    &:hover,
+    &:focus {
+      border-color: $color-brand-primary;
+      color: $color-brand-primary;
+      outline: 0;
+    }
+
+    &:focus-visible {
+      @include focus-visible($color-brand-primary);
+    }
+  }
+}
+
 @media only screen and (min-width: $screen-md) {
   .app-shell {
     padding: ($spacing-base * 1.5);
@@ -134,8 +220,8 @@ code {
     grid-template-columns: minmax(0, 1.6fr) minmax(320px, 0.8fr);
   }
 
-  .panel-heading {
+  .studio-header {
     align-items: end;
-    grid-template-columns: minmax(0, 1fr) minmax(220px, 0.6fr);
+    grid-template-columns: minmax(0, 1fr) auto;
   }
 }

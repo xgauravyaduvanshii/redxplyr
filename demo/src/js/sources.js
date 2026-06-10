@@ -36,25 +36,25 @@ const sources = {
         size: 1440,
       },
     ],
-    poster: 'https://redxplyr.flyingdarkdev.com/static/demo/View_From_A_Blue_Moon_Trailer-HD.jpg',
+    poster: 'media/View_From_A_Blue_Moon_Trailer-HD.jpg',
     tracks: [
       {
         kind: 'captions',
         label: 'English',
         srclang: 'en',
-        src: 'https://redxplyr.flyingdarkdev.com/static/demo/View_From_A_Blue_Moon_Trailer-HD.en.vtt',
+        src: 'media/View_From_A_Blue_Moon_Trailer-HD.en.vtt',
         default: true,
       },
       {
         kind: 'captions',
         label: 'French',
         srclang: 'fr',
-        src: 'https://redxplyr.flyingdarkdev.com/static/demo/View_From_A_Blue_Moon_Trailer-HD.fr.vtt',
+        src: 'media/View_From_A_Blue_Moon_Trailer-HD.fr.vtt',
       },
     ],
     previewThumbnails: {
-      enabled: true,
-      src: ['https://redxplyr.flyingdarkdev.com/static/demo/thumbs/100p.vtt', 'https://redxplyr.flyingdarkdev.com/static/demo/thumbs/240p.vtt'],
+      enabled: false,
+      src: [],
     },
     mediaMetadata: {
       title: 'View From A Blue Moon',
@@ -62,7 +62,7 @@ const sources = {
       artist: 'Brainfarm',
       artwork: [
         {
-          src: 'https://redxplyr.flyingdarkdev.com/static/demo/View_From_A_Blue_Moon_Trailer-HD.jpg',
+          src: 'media/View_From_A_Blue_Moon_Trailer-HD.jpg',
           type: 'image/jpeg',
         },
       ],
@@ -114,7 +114,7 @@ const sources = {
       artist: 'Brainfarm',
       artwork: [
         {
-          src: 'https://redxplyr.flyingdarkdev.com/static/demo/View_From_A_Blue_Moon_Trailer-HD.jpg',
+          src: 'media/View_From_A_Blue_Moon_Trailer-HD.jpg',
           type: 'image/jpeg',
         },
       ],

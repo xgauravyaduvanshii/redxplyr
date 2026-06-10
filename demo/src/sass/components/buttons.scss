@@ -21,12 +21,12 @@
 .source-tabs {
   display: grid;
   gap: math.div($spacing-base, 2);
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(1, minmax(0, 1fr));
   margin-bottom: $spacing-base;
 }
 
 .source-button {
-  align-items: center;
+  align-items: flex-start;
   background: $color-gray-50;
   border: 1px solid $color-border;
   border-radius: $border-radius-medium;
@@ -35,12 +35,14 @@
   display: inline-flex;
   font-weight: $font-weight-bold;
   gap: 0.5rem;
-  justify-content: center;
-  min-height: 42px;
-  padding: 0.6rem 0.75rem;
+  justify-content: flex-start;
+  min-height: 62px;
+  padding: 0.72rem 0.8rem;
+  text-align: left;
   transition:
     background 0.2s ease,
     border-color 0.2s ease,
+    box-shadow 0.2s ease,
     color 0.2s ease;
 
   &:hover,
@@ -48,6 +50,7 @@
   &.active {
     background: #fff;
     border-color: $color-brand-primary;
+    box-shadow: 0 12px 26px rgba($color-brand-primary, 0.12);
     color: $color-brand-primary;
     outline: 0;
   }
@@ -60,13 +63,42 @@
 .source-button__dot {
   background: $color-brand-secondary;
   border-radius: 999px;
+  flex: 0 0 auto;
   display: inline-block;
   height: 8px;
+  margin-top: 0.35rem;
   width: 8px;
 }
 
 .source-button.active .source-button__dot {
   background: $color-brand-primary;
+}
+
+.source-button__label,
+.source-button__meta {
+  display: block;
+}
+
+.source-button__label {
+  line-height: 1.15;
+}
+
+.source-button__meta {
+  @include font-size($font-size-small);
+
+  color: $color-gray-500;
+  font-weight: $font-weight-medium;
+  margin-top: 0.2rem;
+}
+
+.source-button.active .source-button__meta {
+  color: $color-gray-600;
+}
+
+@media only screen and (min-width: 560px) {
+  .source-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 // Buttons

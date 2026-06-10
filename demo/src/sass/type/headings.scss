@@ -11,3 +11,13 @@ h1 {
   line-height: $line-height-tight;
   margin: 0 0 ($spacing-base * 1.5);
 }
+
+h2 {
+  @include font-size(24);
+
+  color: $color-headings;
+  font-weight: $font-weight-bold;
+  letter-spacing: 0;
+  line-height: $line-height-tight;
+  margin: 0 0 ($spacing-base * 0.5);
+}
